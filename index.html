@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WATCH</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/swiper/swiper-bundle.min.css"
+  />
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #fff;
+      overflow-x: hidden;
+      color: #111;
+    }
+
+    /* Header / View Section */
+    header {
+      width: 100%;
+      background: #111;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #d85f4e;
+    }
+
+    .app-btn {
+      background: #fff;
+      color: #111;
+      font-weight: 600;
+      border-radius: 50px;
+      padding: 10px 20px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .app-btn img {
+      width: 25px;
+      height: 25px;
+    }
+
+    .app-btn:hover {
+      background: #d85f4e;
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 10px;
+      }
+    }
+
+    /* Main Section */
+    .slider-pro-section {
+      text-align: center;
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .slider-pro-section h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      color: #111;
+    }
+
+    /* Swiper Container */
+    .swiper-container {
+      width: 100%;
+      padding-bottom: 60px;
+    }
+
+    /* Slides */
+    .swiper-slide {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      background: #202020;
+    }
+
+    .card img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .swiper-slide-active .card {
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .badge {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      color: #d85f4e;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-weight: 600;
+      z-index: 10;
+    }
+
+    .card-label {
+      position: absolute;
+      bottom: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      text-align: center;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+      padding: 10px 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.0));
+    }
+
+    /* Bottom container for Price and View button */
+    .card-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 15px;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #d85f4e;
+      background: rgba(0,0,0,0.6);
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+    .view-btn {
+      background: #d85f4e;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+      z-index: 10;
+    }
+
+    .view-btn:hover {
+      background: #111;
+      color: #fff;
+    }
+
+    /* Navigation Buttons */
+    .swiper-button-next,
+    .swiper-button-prev {
+      background: #fff;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      color: #111;
+    }
+
+    .swiper-button-next:hover,
+    .swiper-button-prev:hover {
+      background: #eee;
+    }
+
+    /* Pagination Dots */
+    .swiper-pagination-bullet {
+      background: #888;
+      opacity: 1;
+    }
+
+    .swiper-pagination-bullet-active {
+      background: #111;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .card img {
+        height: 300px;
+      }
+
+      .swiper-button-next,
+      .swiper-button-prev {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo">WATCH STORE</div>
+    <a href="#" class="app-btn">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple Logo">
+      Download on the App Store
+    </a>
+  </header>
+
+  <!-- Slider Section -->
+  <section class="slider-pro-section">
+    <h1>Slider #2 Pro</h1>
+
+    <div class="swiper-container">
+      <div class="swiper-wrapper">
+
+        <!-- Slide 1 -->
+        <div class="swiper-slide">
+          <div class="card">
+            <span class="badge">Only 5 left in stock</span>
+            <img src="https://images.pexels.com/photos/7627873/pexels-photo-7627873.jpeg" alt="Skeleton Watch">
+            <div class="card-label">SKELETON WATCHES</div>
+            <div class="card-bottom">
+              <div class="price">$299</div>
+              <a href="product.html" class="view-btn">View</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="swiper-slide">
+          <div class="card">
+            <span class="badge">Only 3 left in stock</span>
+            <img src="https://images.pexels.com/photos/19766307/pexels-photo-19766307.jpeg" alt="Luxury Edition Watch">
+            <div class="card-label">LUXURY EDITION</div>
+            <div class="card-bottom">
+              <div class="price">$499</div>
+              <a href="product.html" class="view-btn">View</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="swiper-slide">
+          <div class="card">
+            <span class="badge">Limited Edition</span>
+            <img src="https://images.pexels.com/photos/4482933/pexels-photo-4482933.jpeg" alt="Sport Model Watch">
+            <div class="card-label">SPORT MODEL</div>
+            <div class="card-bottom">
+              <div class="price">$199</div>
+              <a href="product.html" class="view-btn">View</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="swiper-slide">
+          <div class="card">
+            <span class="badge">Only 2 left in stock</span>
+            <img src="https://images.pexels.com/photos/34248215/pexels-photo-34248215.jpeg" alt="Chronograph Watch">
+            <div class="card-label">CHRONOGRAPH</div>
+            <div class="card-bottom">
+              <div class="price">$349</div>
+              <a href="product.html" class="view-btn">View</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="swiper-slide">
+          <div class="card">
+            <span class="badge">Exclusive</span>
+            <img src="https://images.pexels.com/photos/236900/pexels-photo-236900.jpeg" alt="Premium Series Watch">
+            <div class="card-label">PREMIUM SERIES</div>
+            <div class="card-bottom">
+              <div class="price">$599</div>
+              <a href="product.html" class="view-btn">View</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Navigation + Pagination -->
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+  <footer>
+    © 2025, Watch Store
+  </footer>
+
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <script>
+    const swiper = new Swiper(".swiper-container", {
+      slidesPerView: 3,
+      spaceBetween: 30,
+      centeredSlides: true,
+      loop: true,
+      effect: "coverflow",
+      coverflowEffect: {
+        rotate: 0,
+        stretch: 0,
+        depth: 200,
+        modifier: 1,
+        slideShadows: false,
+      },
+      autoplay: {
+        delay: 3500,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      breakpoints: {
+        1024: { slidesPerView: 3 },
+        768: { slidesPerView: 2 },
+        0: { slidesPerView: 1 },
+      },
+    });
+  </script>
+
+</body>
+</html>
